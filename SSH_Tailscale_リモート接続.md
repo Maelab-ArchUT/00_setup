@@ -64,7 +64,7 @@ flowchart LR
 ### 必要な環境
 
 - **手元の PC**: WSL2 と Ubuntu が入っている
-- **接続先の PC**: Windows 11。管理者権限のあるユーザーアカウントで操作できる。(B) を行う場合は WSL2 と Ubuntu が入っている
+- **接続先の PC**: Windows 10 または 11。管理者権限のあるユーザーアカウントで操作できる。(B) を行う場合は WSL2 と Ubuntu が入っている
 - **Tailscale のアカウント**: 2 台を同じ tailnet に参加させる。研究室の tailnet を使う場合は、管理者に参加を依頼する
 - 接続先の PC を直接操作できる状態 (最初の設定は接続先の画面で行う)
 
@@ -167,9 +167,23 @@ if (Get-NetFirewallRule -Name $r -ErrorAction SilentlyContinue) {
 winget install --id Tailscale.Tailscale -e
 ```
 
+https://tailscale.com/download/windows のインストーラーを実行しても同じものが入ります。
+
 インストール後、タスクトレイの Tailscale のアイコンからログインします。手元の PC と同じ tailnet に参加してください。
 
-### 3-4. ユーザー名とアドレスを控える
+### 3-4. サインインしていない間も接続を保つ
+
+PowerShell を開き直してから実行します (インストール直後の窓では `tailscale` コマンドが見つかりません)。
+
+**PowerShell (Windows 側、管理者)**
+
+```powershell
+tailscale set --unattended=true
+```
+
+Windows の Tailscale は、既定ではサインインしている間だけ tailnet につながります。この設定で、再起動の直後やサインアウト中も接続先に届くようになります。
+
+### 3-5. ユーザー名とアドレスを控える
 
 **PowerShell (Windows 側)**
 
@@ -277,7 +291,7 @@ tailscale ip -4
 
 ### 5-1. 接続先を登録する
 
-`~/.ssh/config` に接続先を書いておくと、短い名前でつなげます。`<呼び名>` は自分で決める名前、`<アドレス>` と `<ユーザー名>` は 3-4 または 4-5 で控えた値です。
+`~/.ssh/config` に接続先を書いておくと、短い名前でつなげます。`<呼び名>` は自分で決める名前、`<アドレス>` と `<ユーザー名>` は 3-5 または 4-5 で控えた値です。
 
 **Ubuntu (WSL / Linux 側)**
 
